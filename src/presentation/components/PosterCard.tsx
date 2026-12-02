@@ -58,7 +58,7 @@ export function PosterCard({ item, index = 0 }: PosterCardProps) {
         type="button"
         onClick={() => toggleWatchlist(item)}
         aria-label={inWatchlist ? `Remove ${item.title} from watchlist` : `Save ${item.title}`}
-        className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-lg border backdrop-blur-md transition-transform active:scale-90 ${
+        className={`absolute top-2.5 right-2.5 flex h-11 w-11 items-center justify-center rounded-lg border backdrop-blur-md transition-transform active:scale-90 lg:h-8 lg:w-8 ${
           inWatchlist
             ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)] shadow-sm"
             : "border-white/25 bg-black/60 text-white hover:border-[var(--cinema-gold)]"
@@ -67,17 +67,17 @@ export function PosterCard({ item, index = 0 }: PosterCardProps) {
         <BookmarkSimple size={15} weight={inWatchlist ? "fill" : "regular"} />
       </button>
 
-      <div className="flex flex-1 flex-col justify-between gap-2 p-3.5">
+      <div className="flex flex-1 flex-col justify-between gap-1.5 p-3.5 lg:p-2.5">
         <Link
           to="/title/$mediaType/$id"
           params={{ mediaType: item.mediaType, id: String(item.id) }}
         >
-          <h3 className="line-clamp-1 text-sm font-bold text-[var(--cinema-ink)] transition-colors group-hover:text-[var(--cinema-gold)]">
+          <h3 className="line-clamp-1 text-sm font-bold text-[var(--cinema-ink)] transition-colors group-hover:text-[var(--cinema-gold)] lg:text-[13px]">
             {item.title}
           </h3>
         </Link>
 
-        <div className="flex items-center justify-between text-[11px] text-[var(--cinema-muted)]">
+        <div className="flex items-center justify-between text-xs text-[var(--cinema-muted)] lg:text-[11px]">
           <span className="font-mono-num">{year}</span>
           <span className="rounded-md bg-[var(--cinema-elevated)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
             {item.mediaType}

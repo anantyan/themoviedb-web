@@ -29,21 +29,21 @@ export function WatchlistPage() {
   }, [activeItems, typeFilter, sortBy]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--cinema-border)] pb-4">
+    <div className="space-y-6 lg:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--cinema-border)] pb-4 lg:pb-3">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight">Your Cinema Shelves</h1>
-          <p className="mt-0.5 text-xs text-[var(--cinema-muted)]">
+          <h1 className="text-2xl font-extrabold tracking-tight lg:text-xl">Your Cinema Shelves</h1>
+          <p className="mt-0.5 text-[13px] text-[var(--cinema-muted)] lg:text-xs">
             Koleksi Watchlist &amp; Favorites tersimpan lokal di browser Anda.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="fluent-control inline-flex rounded-lg p-0.5 text-xs">
+          <div className="fluent-control inline-flex min-h-[44px] items-center rounded-lg p-1 text-sm lg:min-h-0 lg:p-0.5 lg:text-xs">
             <button
               type="button"
               onClick={() => setTab("watchlist")}
-              className={`rounded-md px-3 py-1 font-semibold ${
+              className={`flex h-9 items-center rounded-md px-3 font-semibold lg:h-7 ${
                 tab === "watchlist"
                   ? "bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)]"
                   : "text-[var(--cinema-muted)]"
@@ -54,7 +54,7 @@ export function WatchlistPage() {
             <button
               type="button"
               onClick={() => setTab("favorites")}
-              className={`rounded-md px-3 py-1 font-semibold ${
+              className={`flex h-9 items-center rounded-md px-3 font-semibold lg:h-7 ${
                 tab === "favorites"
                   ? "bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)]"
                   : "text-[var(--cinema-muted)]"
@@ -68,7 +68,7 @@ export function WatchlistPage() {
             aria-label="Filter media type"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as TypeFilter)}
-            className="fluent-control h-8 rounded-lg px-2.5 text-xs text-[var(--cinema-ink)]"
+            className="fluent-control fluent-input rounded-lg px-3 text-[var(--cinema-ink)]"
           >
             <option value="all">All Types</option>
             <option value="movie">Movies</option>
@@ -79,7 +79,7 @@ export function WatchlistPage() {
             aria-label="Sort shelf"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as "added" | "rating")}
-            className="fluent-control h-8 rounded-lg px-2.5 text-xs text-[var(--cinema-ink)]"
+            className="fluent-control fluent-input rounded-lg px-3 text-[var(--cinema-ink)]"
           >
             <option value="added">Sort: Added</option>
             <option value="rating">Sort: Highest Rating</option>
@@ -89,7 +89,7 @@ export function WatchlistPage() {
             <button
               type="button"
               onClick={clearWatchlist}
-              className="flex h-8 items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 text-xs font-semibold text-rose-300"
+              className="fluent-touch flex h-11 items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3.5 text-sm font-semibold text-rose-300 lg:h-8 lg:px-3 lg:text-xs"
             >
               <Trash size={13} />
               <span>Clear</span>
@@ -107,14 +107,14 @@ export function WatchlistPage() {
           </p>
           <Link
             to="/"
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--cinema-gold)] px-5 text-xs font-bold text-[var(--cinema-gold-fg)]"
+            className="fluent-touch mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--cinema-gold)] px-5 text-sm font-bold text-[var(--cinema-gold-fg)] lg:h-8 lg:px-4 lg:text-xs"
           >
             <Compass size={15} />
             <span>Discover Titles</span>
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-3.5 xl:grid-cols-6">
           {filtered.map((item, idx) => (
             <PosterCard key={`${item.mediaType}-${item.id}`} item={item} index={idx} />
           ))}

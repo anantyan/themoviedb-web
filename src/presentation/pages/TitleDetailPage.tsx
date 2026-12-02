@@ -64,12 +64,12 @@ export function TitleDetailPage() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="space-y-8"
+      className="space-y-6 lg:space-y-5"
     >
       <div>
         <Link
           to="/"
-          className="fluent-control inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold text-[var(--cinema-muted)] hover:text-[var(--cinema-ink)]"
+          className="fluent-control fluent-touch inline-flex h-11 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold text-[var(--cinema-muted)] hover:text-[var(--cinema-ink)] lg:h-8 lg:px-3 lg:text-xs"
         >
           <ArrowLeft size={14} />
           <span>Back to Discover</span>
@@ -85,8 +85,8 @@ export function TitleDetailPage() {
             className="absolute inset-0 h-full w-full object-cover opacity-25"
           />
         )}
-        <div className="relative z-10 grid grid-cols-1 gap-6 bg-gradient-to-t from-[#090a0e] via-[#090a0e]/85 to-[#090a0e]/60 p-5 sm:p-6 lg:grid-cols-[230px_1fr] lg:p-7">
-          <div className="mx-auto w-48 overflow-hidden rounded-xl border border-white/15 bg-[var(--cinema-elevated)] shadow-2xl lg:w-full">
+        <div className="relative z-10 grid grid-cols-1 gap-5 bg-gradient-to-t from-[#090a0e] via-[#090a0e]/85 to-[#090a0e]/60 p-5 lg:grid-cols-[200px_1fr] lg:gap-6 lg:p-5">
+          <div className="mx-auto w-44 overflow-hidden rounded-xl border border-white/15 bg-[var(--cinema-elevated)] shadow-2xl lg:w-full">
             {item.posterUrl ? (
               <img
                 src={item.posterUrl}
@@ -101,7 +101,7 @@ export function TitleDetailPage() {
             )}
           </div>
 
-          <div className="flex flex-col justify-between gap-5">
+          <div className="flex flex-col justify-between gap-4">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                 <span className="inline-flex items-center gap-1 rounded-md bg-[var(--cinema-gold)] px-2.5 py-1 font-bold text-[var(--cinema-gold-fg)]">
@@ -129,11 +129,11 @@ export function TitleDetailPage() {
                 ))}
               </div>
 
-              <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">{item.title}</h1>
+              <h1 className="text-2xl font-extrabold tracking-tight lg:text-3xl">{item.title}</h1>
               {item.tagline && (
                 <p className="text-sm italic text-[var(--cinema-gold)]/90">{item.tagline}</p>
               )}
-              <p className="max-w-3xl text-sm leading-relaxed text-[var(--cinema-muted)]">
+              <p className="max-w-3xl text-[15px] leading-relaxed text-[var(--cinema-muted)] lg:text-[13px]">
                 {item.overview}
               </p>
             </div>
@@ -143,7 +143,7 @@ export function TitleDetailPage() {
                 <button
                   type="button"
                   onClick={() => setTrailerOpen(true)}
-                  className="flex h-10 items-center gap-2 rounded-lg bg-[var(--cinema-gold)] px-5 text-xs font-bold text-[var(--cinema-gold-fg)] shadow-sm transition-transform active:scale-[0.98] hover:bg-[var(--cinema-gold-hover)]"
+                  className="fluent-touch flex h-11 items-center gap-2 rounded-lg bg-[var(--cinema-gold)] px-5 text-sm font-bold text-[var(--cinema-gold-fg)] shadow-sm transition-transform active:scale-[0.98] hover:bg-[var(--cinema-gold-hover)] lg:h-8 lg:px-4 lg:text-xs"
                 >
                   <Play size={14} weight="fill" />
                   <span>Watch Trailer</span>
@@ -153,7 +153,7 @@ export function TitleDetailPage() {
               <button
                 type="button"
                 onClick={() => toggleWatchlist(item)}
-                className={`flex h-10 items-center gap-2 rounded-lg border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
+                className={`fluent-touch flex h-11 items-center gap-2 rounded-lg border px-4 text-sm font-bold transition-transform active:scale-[0.98] lg:h-8 lg:px-3.5 lg:text-xs ${
                   inWatchlist
                     ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)]/15 text-[var(--cinema-gold)]"
                     : "border-[var(--cinema-border)] bg-[var(--cinema-elevated)] text-[var(--cinema-ink)]"
@@ -166,7 +166,7 @@ export function TitleDetailPage() {
               <button
                 type="button"
                 onClick={() => toggleFavorite(item)}
-                className={`flex h-10 items-center gap-2 rounded-lg border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
+                className={`fluent-touch flex h-11 items-center gap-2 rounded-lg border px-4 text-sm font-bold transition-transform active:scale-[0.98] lg:h-8 lg:px-3.5 lg:text-xs ${
                   inFavorites
                     ? "border-rose-500/50 bg-rose-500/15 text-rose-300"
                     : "border-[var(--cinema-border)] bg-[var(--cinema-elevated)] text-[var(--cinema-ink)]"

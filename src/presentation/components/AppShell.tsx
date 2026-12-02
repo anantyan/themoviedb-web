@@ -13,13 +13,18 @@ export function AppShell({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion="user">
         <div className="flex min-h-[100dvh] flex-col bg-[var(--cinema-bg)] text-[var(--cinema-ink)]">
           <header className="fluent-acrylic sticky top-0 z-30 border-b border-[var(--cinema-border)]">
-            <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-4 sm:h-16 sm:px-6 lg:px-8">
-              <Link to="/" className="flex shrink-0 items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)] shadow-sm">
-                  <FilmStrip size={19} weight="fill" />
+            <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-6 lg:h-[52px] lg:px-7">
+              <Link
+                to="/"
+                className="flex min-h-[44px] shrink-0 items-center gap-3 lg:min-h-0 lg:gap-2.5"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)] shadow-sm lg:h-8 lg:w-8">
+                  <FilmStrip size={18} weight="fill" />
                 </span>
                 <div>
-                  <span className="block text-sm font-extrabold tracking-tight">CineAtlas</span>
+                  <span className="block text-[15px] font-extrabold tracking-tight lg:text-[13px]">
+                    CineAtlas
+                  </span>
                   <span className="hidden text-[11px] text-[var(--cinema-muted)] sm:block">
                     TMDB Discovery
                   </span>
@@ -29,13 +34,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               <nav aria-label="Primary navigation" className="hidden items-center gap-1 sm:flex">
                 <Link
                   to="/"
-                  className={`relative flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-semibold transition-colors ${
+                  className={`relative flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-semibold transition-colors ${
                     pathname === "/"
                       ? "bg-[var(--cinema-elevated)] text-[var(--cinema-gold)]"
                       : "text-[var(--cinema-muted)] hover:bg-[var(--cinema-surface)] hover:text-[var(--cinema-ink)]"
                   }`}
                 >
-                  <Compass size={15} weight={pathname === "/" ? "fill" : "regular"} />
+                  <Compass size={14} weight={pathname === "/" ? "fill" : "regular"} />
                   <span>Discover</span>
                   {pathname === "/" && (
                     <m.span
@@ -48,14 +53,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
                 <Link
                   to="/watchlist"
-                  className={`relative flex h-9 items-center gap-2 rounded-lg px-3.5 text-xs font-semibold transition-colors ${
+                  className={`relative flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-semibold transition-colors ${
                     pathname === "/watchlist"
                       ? "bg-[var(--cinema-elevated)] text-[var(--cinema-gold)]"
                       : "text-[var(--cinema-muted)] hover:bg-[var(--cinema-surface)] hover:text-[var(--cinema-ink)]"
                   }`}
                 >
                   <BookmarkSimple
-                    size={15}
+                    size={14}
                     weight={pathname === "/watchlist" ? "fill" : "regular"}
                   />
                   <span>Watchlist</span>
@@ -80,29 +85,29 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </header>
 
-          <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-14 lg:px-8">
+          <main className="mx-auto w-full max-w-[1280px] flex-1 px-5 pt-5 pb-28 sm:px-6 sm:pt-6 lg:px-7 lg:pt-5 lg:pb-10">
             {children}
           </main>
 
           <nav
             aria-label="Mobile navigation"
-            className="fluent-acrylic fixed inset-x-0 bottom-0 z-30 flex h-16 items-center justify-around border-t border-[var(--cinema-border)] px-4 sm:hidden"
+            className="fluent-acrylic fluent-safe-bottom fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[var(--cinema-border)] px-4 sm:hidden"
           >
             <Link
               to="/"
-              className={`relative flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold ${
+              className={`relative flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-semibold ${
                 pathname === "/" ? "text-[var(--cinema-gold)]" : "text-[var(--cinema-muted)]"
               }`}
             >
               {pathname === "/" && (
                 <span className="absolute top-0 h-[3px] w-6 rounded-full bg-[var(--cinema-gold)]" />
               )}
-              <Compass size={19} weight={pathname === "/" ? "fill" : "regular"} />
+              <Compass size={20} weight={pathname === "/" ? "fill" : "regular"} />
               <span>Discover</span>
             </Link>
             <Link
               to="/watchlist"
-              className={`relative flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold ${
+              className={`relative flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-semibold ${
                 pathname === "/watchlist"
                   ? "text-[var(--cinema-gold)]"
                   : "text-[var(--cinema-muted)]"
@@ -111,7 +116,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {pathname === "/watchlist" && (
                 <span className="absolute top-0 h-[3px] w-6 rounded-full bg-[var(--cinema-gold)]" />
               )}
-              <BookmarkSimple size={19} weight={pathname === "/watchlist" ? "fill" : "regular"} />
+              <BookmarkSimple size={20} weight={pathname === "/watchlist" ? "fill" : "regular"} />
               <span>Watchlist ({watchlistCount})</span>
             </Link>
           </nav>
