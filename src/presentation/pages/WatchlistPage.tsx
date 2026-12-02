@@ -39,11 +39,11 @@ export function WatchlistPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="fluent-control inline-flex min-h-[44px] items-center rounded-lg p-1 text-sm lg:min-h-0 lg:p-0.5 lg:text-xs">
+          <div className="fluent-control inline-flex items-center rounded-lg p-0.5 text-sm lg:text-xs">
             <button
               type="button"
               onClick={() => setTab("watchlist")}
-              className={`flex h-9 items-center rounded-md px-3 font-semibold lg:h-7 ${
+              className={`fluent-touch flex h-11 items-center rounded-md px-3.5 font-semibold lg:h-7 lg:px-3 ${
                 tab === "watchlist"
                   ? "bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)]"
                   : "text-[var(--cinema-muted)]"
@@ -54,7 +54,7 @@ export function WatchlistPage() {
             <button
               type="button"
               onClick={() => setTab("favorites")}
-              className={`flex h-9 items-center rounded-md px-3 font-semibold lg:h-7 ${
+              className={`fluent-touch flex h-11 items-center rounded-md px-3.5 font-semibold lg:h-7 lg:px-3 ${
                 tab === "favorites"
                   ? "bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)]"
                   : "text-[var(--cinema-muted)]"

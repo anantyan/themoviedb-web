@@ -187,13 +187,13 @@ export function HomePage() {
 
           <div className="flex items-center gap-2">
             {feed === "trending" && !debouncedSearch.trim() && (
-              <div className="fluent-control inline-flex min-h-[44px] items-center rounded-lg p-1 text-sm lg:min-h-0 lg:p-0.5 lg:text-xs">
+              <div className="fluent-control inline-flex items-center rounded-lg p-0.5 text-sm lg:text-xs">
                 {(["day", "week"] as const).map((w) => (
                   <button
                     key={w}
                     type="button"
                     onClick={() => setTimeWindow(w)}
-                    className={`flex h-9 items-center rounded-md px-3 font-semibold capitalize lg:h-7 lg:px-2.5 ${
+                    className={`fluent-touch flex h-11 items-center rounded-md px-3.5 font-semibold capitalize lg:h-7 lg:px-2.5 ${
                       timeWindow === w
                         ? "bg-[var(--cinema-elevated)] text-[var(--cinema-gold)]"
                         : "text-[var(--cinema-muted)]"
