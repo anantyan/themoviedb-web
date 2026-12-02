@@ -64,12 +64,12 @@ export function TitleDetailPage() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className="space-y-10"
+      className="space-y-8"
     >
       <div>
         <Link
           to="/"
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-3.5 text-xs font-semibold text-[var(--cinema-muted)] hover:text-[var(--cinema-ink)]"
+          className="fluent-control inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold text-[var(--cinema-muted)] hover:text-[var(--cinema-ink)]"
         >
           <ArrowLeft size={14} />
           <span>Back to Discover</span>
@@ -77,7 +77,7 @@ export function TitleDetailPage() {
       </div>
 
       {/* Backdrop + Metadata Split */}
-      <section className="relative overflow-hidden rounded-3xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)]">
+      <section className="fluent-card relative overflow-hidden rounded-xl">
         {item.backdropUrl && (
           <img
             src={item.backdropUrl}
@@ -85,8 +85,8 @@ export function TitleDetailPage() {
             className="absolute inset-0 h-full w-full object-cover opacity-25"
           />
         )}
-        <div className="relative z-10 grid grid-cols-1 gap-7 bg-gradient-to-t from-[#090a0e] via-[#090a0e]/85 to-[#090a0e]/60 p-6 sm:p-8 lg:grid-cols-[230px_1fr]">
-          <div className="mx-auto w-48 overflow-hidden rounded-2xl border border-white/15 bg-[var(--cinema-elevated)] shadow-2xl lg:w-full">
+        <div className="relative z-10 grid grid-cols-1 gap-6 bg-gradient-to-t from-[#090a0e] via-[#090a0e]/85 to-[#090a0e]/60 p-5 sm:p-6 lg:grid-cols-[230px_1fr] lg:p-7">
+          <div className="mx-auto w-48 overflow-hidden rounded-xl border border-white/15 bg-[var(--cinema-elevated)] shadow-2xl lg:w-full">
             {item.posterUrl ? (
               <img
                 src={item.posterUrl}
@@ -104,17 +104,17 @@ export function TitleDetailPage() {
           <div className="flex flex-col justify-between gap-5">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--cinema-gold)] px-2.5 py-1 font-bold text-[var(--cinema-gold-fg)]">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--cinema-gold)] px-2.5 py-1 font-bold text-[var(--cinema-gold-fg)]">
                   <Star size={12} weight="fill" />
                   <span className="font-mono-num">{item.voteAverage.toFixed(1)}</span>
                 </span>
                 {item.releaseDate && (
-                  <span className="font-mono-num rounded-lg border border-[var(--cinema-border)] bg-[var(--cinema-elevated)] px-2.5 py-1 text-[var(--cinema-muted)]">
+                  <span className="font-mono-num rounded-md border border-[var(--cinema-border)] bg-[var(--cinema-elevated)] px-2.5 py-1 text-[var(--cinema-muted)]">
                     {item.releaseDate}
                   </span>
                 )}
                 {item.runtimeMinutes && (
-                  <span className="font-mono-num inline-flex items-center gap-1 rounded-lg border border-[var(--cinema-border)] bg-[var(--cinema-elevated)] px-2.5 py-1 text-[var(--cinema-muted)]">
+                  <span className="font-mono-num inline-flex items-center gap-1 rounded-md border border-[var(--cinema-border)] bg-[var(--cinema-elevated)] px-2.5 py-1 text-[var(--cinema-muted)]">
                     <Clock size={12} />
                     {item.runtimeMinutes}m
                   </span>
@@ -122,7 +122,7 @@ export function TitleDetailPage() {
                 {item.genres.map((g) => (
                   <span
                     key={g.id}
-                    className="rounded-lg border border-[var(--cinema-border)] px-2.5 py-1 text-[11px] text-[var(--cinema-muted)]"
+                    className="rounded-md border border-[var(--cinema-border)] px-2.5 py-1 text-[11px] text-[var(--cinema-muted)]"
                   >
                     {g.name}
                   </span>
@@ -143,7 +143,7 @@ export function TitleDetailPage() {
                 <button
                   type="button"
                   onClick={() => setTrailerOpen(true)}
-                  className="flex h-10 items-center gap-2 rounded-xl bg-[var(--cinema-gold)] px-5 text-xs font-bold text-[var(--cinema-gold-fg)] transition-transform active:scale-[0.98] hover:bg-[var(--cinema-gold-hover)]"
+                  className="flex h-10 items-center gap-2 rounded-lg bg-[var(--cinema-gold)] px-5 text-xs font-bold text-[var(--cinema-gold-fg)] shadow-sm transition-transform active:scale-[0.98] hover:bg-[var(--cinema-gold-hover)]"
                 >
                   <Play size={14} weight="fill" />
                   <span>Watch Trailer</span>
@@ -153,7 +153,7 @@ export function TitleDetailPage() {
               <button
                 type="button"
                 onClick={() => toggleWatchlist(item)}
-                className={`flex h-10 items-center gap-2 rounded-xl border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
+                className={`flex h-10 items-center gap-2 rounded-lg border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
                   inWatchlist
                     ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)]/15 text-[var(--cinema-gold)]"
                     : "border-[var(--cinema-border)] bg-[var(--cinema-elevated)] text-[var(--cinema-ink)]"
@@ -166,7 +166,7 @@ export function TitleDetailPage() {
               <button
                 type="button"
                 onClick={() => toggleFavorite(item)}
-                className={`flex h-10 items-center gap-2 rounded-xl border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
+                className={`flex h-10 items-center gap-2 rounded-lg border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
                   inFavorites
                     ? "border-rose-500/50 bg-rose-500/15 text-rose-300"
                     : "border-[var(--cinema-border)] bg-[var(--cinema-elevated)] text-[var(--cinema-ink)]"
@@ -182,14 +182,11 @@ export function TitleDetailPage() {
 
       {/* Top Cast */}
       {item.cast.length > 0 && (
-        <section className="space-y-3">
+        <section className="space-y-3.5">
           <h2 className="text-base font-bold">Top Cast</h2>
-          <div className="flex gap-3 overflow-x-auto pb-2">
+          <div className="flex gap-3.5 overflow-x-auto pb-2">
             {item.cast.map((actor) => (
-              <div
-                key={actor.id}
-                className="w-36 shrink-0 overflow-hidden rounded-2xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)]"
-              >
+              <div key={actor.id} className="fluent-card w-36 shrink-0 overflow-hidden rounded-xl">
                 {actor.profileUrl ? (
                   <img
                     src={actor.profileUrl}
@@ -218,7 +215,7 @@ export function TitleDetailPage() {
       {item.recommendations.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-base font-bold">Recommended Next</h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
             {item.recommendations.map((rec, idx) => (
               <PosterCard key={`${rec.mediaType}-${rec.id}`} item={rec} index={idx} />
             ))}

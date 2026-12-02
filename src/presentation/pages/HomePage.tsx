@@ -1,17 +1,8 @@
 import { useTmdbFeedQuery, useTmdbGenresQuery } from "@/application/hooks/use-tmdb";
 import type { TmdbFeedKind } from "@/infrastructure/api/tmdb.client";
 import { PosterCard } from "@/presentation/components/PosterCard";
-import { TmdbKeyModal } from "@/presentation/components/TmdbKeyModal";
 import { useMovieStore } from "@/presentation/stores/movie.store";
-import {
-  BookmarkSimple,
-  Key,
-  MagnifyingGlass,
-  Play,
-  Sparkle,
-  Star,
-  X,
-} from "@phosphor-icons/react";
+import { BookmarkSimple, MagnifyingGlass, Play, Sparkle, Star, X } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
@@ -32,7 +23,6 @@ export function HomePage() {
   const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [keyModalOpen, setKeyModalOpen] = useState(false);
 
   const toggleWatchlist = useMovieStore((s) => s.toggleWatchlist);
   const watchlist = useMovieStore((s) => s.watchlist);
@@ -59,24 +49,18 @@ export function HomePage() {
 
   return (
     <div className="space-y-8">
-      {/* Preview Mode Notice when TMDB API key not set */}
+      {/* Preview Mode Notice only shown if VITE_TMDB_API_KEY was omitted during build */}
       {isPreview && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--cinema-gold)]/40 bg-[var(--cinema-gold)]/10 px-4 py-3 text-xs">
-          <div className="flex items-center gap-2 text-[var(--cinema-ink)]">
-            <Sparkle size={16} weight="fill" className="shrink-0 text-[var(--cinema-gold)]" />
-            <span>
-              <strong>Curated Preview Mode:</strong> masukkan TMDB v3 API Key atau v4 Token Anda
-              secara manual untuk katalog live penuh &amp; poster resolusi tinggi.
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setKeyModalOpen(true)}
-            className="flex h-8 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--cinema-gold)] px-3 text-xs font-bold text-[var(--cinema-gold-fg)] transition-transform active:scale-[0.98]"
-          >
-            <Key size={13} />
-            <span>Set TMDB Key</span>
-          </button>
+        <div className="flex items-center gap-2.5 rounded-xl border border-[var(--cinema-gold)]/35 bg-[var(--cinema-gold)]/10 px-4 py-3 text-xs text-[var(--cinema-ink)]">
+          <Sparkle size={16} weight="fill" className="shrink-0 text-[var(--cinema-gold)]" />
+          <span>
+            <strong>Curated Preview Mode:</strong> set{" "}
+            <code className="font-mono-num rounded bg-black/30 px-1.5 py-0.5">
+              VITE_TMDB_API_KEY
+            </code>{" "}
+            pada GitHub Secrets atau <code className="font-mono-num">.env.local</code> untuk katalog
+            live penuh (lihat <code className="font-mono-num">docs/API_KEYS.md</code>).
+          </span>
         </div>
       )}
 
@@ -88,8 +72,8 @@ export function HomePage() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="relative overflow-hidden rounded-3xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)]"
+            transition={{ duration: 0.25 }}
+            className="fluent-card relative overflow-hidden rounded-xl"
           >
             {heroItem.backdropUrl && (
               <img
@@ -98,9 +82,9 @@ export function HomePage() {
                 className="absolute inset-0 h-full w-full object-cover opacity-35"
               />
             )}
-            <div className="relative z-10 grid grid-cols-1 items-center gap-6 bg-gradient-to-r from-[#090a0e]/95 via-[#090a0e]/85 to-[#090a0e]/55 p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="relative z-10 grid grid-cols-1 items-center gap-6 bg-gradient-to-r from-[#090a0e]/95 via-[#090a0e]/85 to-[#090a0e]/55 p-5 sm:p-6 lg:grid-cols-[1.2fr_0.8fr] lg:p-7">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--cinema-gold)]/40 bg-[var(--cinema-gold)]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--cinema-gold)]">
+                <div className="inline-flex items-center gap-2 rounded-md border border-[var(--cinema-gold)]/40 bg-[var(--cinema-gold)]/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--cinema-gold)]">
                   <Star size={12} weight="fill" />
                   <span className="font-mono-num">
                     {heroItem.voteAverage.toFixed(1)} · Spotlight {heroItem.mediaType}
@@ -119,7 +103,7 @@ export function HomePage() {
                   <Link
                     to="/title/$mediaType/$id"
                     params={{ mediaType: heroItem.mediaType, id: String(heroItem.id) }}
-                    className="flex h-10 items-center gap-2 rounded-xl bg-[var(--cinema-gold)] px-5 text-xs font-bold text-[var(--cinema-gold-fg)] transition-transform active:scale-[0.98] hover:bg-[var(--cinema-gold-hover)]"
+                    className="flex h-10 items-center gap-2 rounded-lg bg-[var(--cinema-gold)] px-5 text-xs font-bold text-[var(--cinema-gold-fg)] shadow-sm transition-transform active:scale-[0.98] hover:bg-[var(--cinema-gold-hover)]"
                   >
                     <Play size={14} weight="fill" />
                     <span>View Details</span>
@@ -128,7 +112,7 @@ export function HomePage() {
                   <button
                     type="button"
                     onClick={() => toggleWatchlist(heroItem)}
-                    className={`flex h-10 items-center gap-2 rounded-xl border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
+                    className={`flex h-10 items-center gap-2 rounded-lg border px-4 text-xs font-bold transition-transform active:scale-[0.98] ${
                       heroSaved
                         ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)]/15 text-[var(--cinema-gold)]"
                         : "border-[var(--cinema-border)] bg-[var(--cinema-elevated)] text-[var(--cinema-ink)] hover:border-[var(--cinema-gold)]/50"
@@ -141,7 +125,7 @@ export function HomePage() {
               </div>
 
               <div className="hidden justify-end lg:flex">
-                <div className="w-44 overflow-hidden rounded-2xl border border-white/15 bg-[var(--cinema-elevated)] shadow-2xl">
+                <div className="w-44 overflow-hidden rounded-xl border border-white/15 bg-[var(--cinema-elevated)] shadow-2xl">
                   {heroItem.posterUrl ? (
                     <img
                       src={heroItem.posterUrl}
@@ -182,7 +166,7 @@ export function HomePage() {
                     setSearchInput("");
                     setDebouncedSearch("");
                   }}
-                  className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`relative shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? "text-[var(--cinema-gold-fg)]"
                       : "text-[var(--cinema-muted)] hover:text-[var(--cinema-ink)]"
@@ -192,7 +176,7 @@ export function HomePage() {
                     <m.span
                       layoutId="cinema-active-feed"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[var(--cinema-gold)]"
+                      className="absolute inset-0 rounded-lg bg-[var(--cinema-gold)]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -203,13 +187,13 @@ export function HomePage() {
 
           <div className="flex items-center gap-2">
             {feed === "trending" && !debouncedSearch.trim() && (
-              <div className="inline-flex rounded-xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)] p-0.5 text-xs">
+              <div className="fluent-control inline-flex rounded-lg p-0.5 text-xs">
                 {(["day", "week"] as const).map((w) => (
                   <button
                     key={w}
                     type="button"
                     onClick={() => setTimeWindow(w)}
-                    className={`rounded-lg px-2.5 py-1 font-semibold capitalize ${
+                    className={`rounded-md px-2.5 py-1 font-semibold capitalize ${
                       timeWindow === w
                         ? "bg-[var(--cinema-elevated)] text-[var(--cinema-gold)]"
                         : "text-[var(--cinema-muted)]"
@@ -232,7 +216,7 @@ export function HomePage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search film or series..."
-                className="h-9 w-full rounded-xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)] pr-8 pl-8 text-xs text-[var(--cinema-ink)] placeholder:text-[var(--cinema-muted)]/60 focus:border-[var(--cinema-gold)] focus:outline-none"
+                className="fluent-control h-9 w-full rounded-lg pr-8 pl-8 text-xs text-[var(--cinema-ink)] placeholder:text-[var(--cinema-muted)]/60 focus:border-[var(--cinema-gold)] focus:outline-none"
               />
               {searchInput && (
                 <button
@@ -256,7 +240,7 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => setSelectedGenreId(null)}
-            className={`shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+            className={`shrink-0 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
               selectedGenreId === null
                 ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)]/15 text-[var(--cinema-gold)]"
                 : "border-[var(--cinema-border)] bg-[var(--cinema-surface)] text-[var(--cinema-muted)] hover:text-[var(--cinema-ink)]"
@@ -269,7 +253,7 @@ export function HomePage() {
               key={g.id}
               type="button"
               onClick={() => setSelectedGenreId((prev) => (prev === g.id ? null : g.id))}
-              className={`shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+              className={`shrink-0 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 selectedGenreId === g.id
                   ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)]/15 text-[var(--cinema-gold)]"
                   : "border-[var(--cinema-border)] bg-[var(--cinema-surface)] text-[var(--cinema-muted)] hover:text-[var(--cinema-ink)]"
@@ -283,11 +267,11 @@ export function HomePage() {
 
       {/* Catalog Grid */}
       {feedQuery.isLoading ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
           {SKELETON_IDS.map((k) => (
             <div
               key={k}
-              className="overflow-hidden rounded-2xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)]"
+              className="overflow-hidden rounded-xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)]"
             >
               <div className="aspect-[2/3] animate-pulse bg-[var(--cinema-elevated)]" />
               <div className="space-y-2 p-3.5">
@@ -298,22 +282,20 @@ export function HomePage() {
           ))}
         </div>
       ) : feedQuery.isError ? (
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-xs text-rose-300">
-          Gagal mengambil data TMDB. Pastikan API Key / Read Access Token Anda valid.
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-center text-xs text-rose-300">
+          Gagal mengambil data TMDB. Pastikan konfigurasi secret VITE_TMDB_API_KEY valid.
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)] p-12 text-center text-xs text-[var(--cinema-muted)]">
+        <div className="fluent-card rounded-xl p-12 text-center text-xs text-[var(--cinema-muted)]">
           Tidak ada film atau serial yang sesuai dengan filter saat ini.
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5">
           {items.map((item, idx) => (
             <PosterCard key={`${item.mediaType}-${item.id}`} item={item} index={idx} />
           ))}
         </div>
       )}
-
-      <TmdbKeyModal open={keyModalOpen} onClose={() => setKeyModalOpen(false)} />
     </div>
   );
 }

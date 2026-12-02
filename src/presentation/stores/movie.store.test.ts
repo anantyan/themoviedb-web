@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 describe("useMovieStore persistence", () => {
   beforeEach(() => {
-    useMovieStore.setState({ apiKey: "", watchlist: [], favorites: [] });
+    useMovieStore.setState({ watchlist: [], favorites: [] });
   });
 
   it("toggles watchlist and favorites separately by mediaType + id", () => {
@@ -29,10 +29,5 @@ describe("useMovieStore persistence", () => {
 
     useMovieStore.getState().clearWatchlist();
     expect(useMovieStore.getState().watchlist).toEqual([]);
-  });
-
-  it("trims stored API keys cleanly", () => {
-    useMovieStore.getState().setApiKey("  my-v3-key  ");
-    expect(useMovieStore.getState().apiKey).toBe("my-v3-key");
   });
 });

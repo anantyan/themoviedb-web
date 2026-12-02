@@ -3,10 +3,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 interface MovieStoreState {
-  apiKey: string;
   watchlist: MediaSummary[];
   favorites: MediaSummary[];
-  setApiKey: (key: string) => void;
   toggleWatchlist: (item: MediaSummary) => void;
   toggleFavorite: (item: MediaSummary) => void;
   clearWatchlist: () => void;
@@ -15,10 +13,8 @@ interface MovieStoreState {
 export const useMovieStore = create<MovieStoreState>()(
   persist(
     (set) => ({
-      apiKey: "",
       watchlist: [],
       favorites: [],
-      setApiKey: (apiKey) => set({ apiKey: apiKey.trim() }),
       toggleWatchlist: (item) =>
         set((state) => {
           const exists = state.watchlist.some(
@@ -46,7 +42,6 @@ export const useMovieStore = create<MovieStoreState>()(
     {
       name: "cineatlas-tmdb-v1",
       partialize: (state) => ({
-        apiKey: state.apiKey,
         watchlist: state.watchlist,
         favorites: state.favorites,
       }),

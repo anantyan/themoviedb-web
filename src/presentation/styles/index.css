@@ -6,16 +6,25 @@
   --cinema-bg: #090a0e;
   --cinema-surface: #12141c;
   --cinema-elevated: #1a1d28;
-  --cinema-border: #252938;
+  --cinema-border: rgba(255, 255, 255, 0.085);
+  --cinema-border-strong: rgba(255, 255, 255, 0.16);
   --cinema-ink: #f4f6fa;
   --cinema-muted: #9aa3b8;
   --cinema-gold: #e6b33e;
   --cinema-gold-hover: #f2c45a;
   --cinema-gold-fg: #090a0e;
+
+  --fluent-acrylic: rgba(9, 10, 14, 0.8);
+  --fluent-specular: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --fluent-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 1px rgba(255, 255, 255, 0.08);
+  --fluent-card-shadow-hover: 0 14px 30px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px
+    rgba(230, 179, 62, 0.25);
 }
 
 * {
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 
 html,
@@ -25,7 +34,7 @@ body {
   min-height: 100dvh;
   background-color: var(--cinema-bg);
   color: var(--cinema-ink);
-  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans Variable", "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -33,6 +42,37 @@ body {
 .font-mono-num {
   font-family: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+.fluent-acrylic {
+  background-color: var(--fluent-acrylic);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+.fluent-card {
+  background-color: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  box-shadow: var(--fluent-specular), var(--fluent-card-shadow);
+  transition: box-shadow 180ms cubic-bezier(0.1, 0.9, 0.2, 1), border-color 180ms ease, transform
+    180ms cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.fluent-card:hover {
+  border-color: var(--cinema-border-strong);
+  box-shadow: var(--fluent-specular), var(--fluent-card-shadow-hover);
+}
+
+.fluent-control {
+  background-color: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.fluent-control:focus-visible {
+  outline: 2px solid var(--cinema-gold);
+  outline-offset: 1px;
 }
 
 dialog {

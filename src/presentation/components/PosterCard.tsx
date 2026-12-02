@@ -19,11 +19,11 @@ export function PosterCard({ item, index = 0 }: PosterCardProps) {
   return (
     <m.article
       layout
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.24, delay: Math.min(index * 0.025, 0.2) }}
-      whileHover={{ y: -5 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)] transition-colors hover:border-[var(--cinema-gold)]/50"
+      transition={{ duration: 0.22, delay: Math.min(index * 0.025, 0.2) }}
+      whileHover={{ y: -4 }}
+      className="fluent-card group relative flex flex-col overflow-hidden rounded-xl"
     >
       <Link
         to="/title/$mediaType/$id"
@@ -47,7 +47,7 @@ export function PosterCard({ item, index = 0 }: PosterCardProps) {
             </div>
           )}
 
-          <div className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-lg bg-black/75 px-2 py-1 text-[11px] font-bold text-[var(--cinema-gold)] backdrop-blur-sm">
+          <div className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-md bg-black/75 px-2 py-1 text-[11px] font-bold text-[var(--cinema-gold)] backdrop-blur-sm">
             <Star size={11} weight="fill" />
             <span className="font-mono-num">{item.voteAverage.toFixed(1)}</span>
           </div>
@@ -58,16 +58,16 @@ export function PosterCard({ item, index = 0 }: PosterCardProps) {
         type="button"
         onClick={() => toggleWatchlist(item)}
         aria-label={inWatchlist ? `Remove ${item.title} from watchlist` : `Save ${item.title}`}
-        className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-transform active:scale-90 ${
+        className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-lg border backdrop-blur-md transition-transform active:scale-90 ${
           inWatchlist
-            ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)]"
+            ? "border-[var(--cinema-gold)] bg-[var(--cinema-gold)] text-[var(--cinema-gold-fg)] shadow-sm"
             : "border-white/25 bg-black/60 text-white hover:border-[var(--cinema-gold)]"
         }`}
       >
         <BookmarkSimple size={15} weight={inWatchlist ? "fill" : "regular"} />
       </button>
 
-      <div className="flex flex-1 flex-col justify-between gap-1.5 p-3.5">
+      <div className="flex flex-1 flex-col justify-between gap-2 p-3.5">
         <Link
           to="/title/$mediaType/$id"
           params={{ mediaType: item.mediaType, id: String(item.id) }}
@@ -79,7 +79,7 @@ export function PosterCard({ item, index = 0 }: PosterCardProps) {
 
         <div className="flex items-center justify-between text-[11px] text-[var(--cinema-muted)]">
           <span className="font-mono-num">{year}</span>
-          <span className="rounded bg-[var(--cinema-elevated)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <span className="rounded-md bg-[var(--cinema-elevated)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
             {item.mediaType}
           </span>
         </div>

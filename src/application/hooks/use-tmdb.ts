@@ -5,13 +5,11 @@ import {
   fetchGenres,
   fetchTitleDetail,
 } from "@/infrastructure/api/tmdb.client";
-import { useMovieStore } from "@/presentation/stores/movie.store";
 import { useQuery } from "@tanstack/react-query";
 
 export function useTmdbGenresQuery() {
-  const apiKey = useMovieStore((s) => s.apiKey);
   return useQuery({
-    queryKey: ["tmdb", "genres", apiKey],
+    queryKey: ["tmdb", "genres"],
     queryFn: ({ signal }) => fetchGenres(signal),
   });
 }
@@ -22,17 +20,15 @@ export function useTmdbFeedQuery(params: {
   genreId: number | null;
   search: string;
 }) {
-  const apiKey = useMovieStore((s) => s.apiKey);
   return useQuery({
-    queryKey: ["tmdb", "feed", params, apiKey],
+    queryKey: ["tmdb", "feed", params],
     queryFn: ({ signal }) => fetchFeed({ ...params, signal }),
   });
 }
 
 export function useTmdbTitleDetailQuery(mediaType: MediaType, id: number) {
-  const apiKey = useMovieStore((s) => s.apiKey);
   return useQuery({
-    queryKey: ["tmdb", "detail", mediaType, id, apiKey],
+    queryKey: ["tmdb", "detail", mediaType, id],
     queryFn: ({ signal }) => fetchTitleDetail(mediaType, id, signal),
     enabled: Number.isFinite(id) && id > 0,
   });

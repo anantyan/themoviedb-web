@@ -9,7 +9,6 @@ import {
   toMediaSummary,
 } from "@/domain/entities/media.entity";
 import { PREVIEW_CATALOG, PREVIEW_GENRES } from "@/infrastructure/api/preview-catalog";
-import { useMovieStore } from "@/presentation/stores/movie.store";
 
 const TMDB_BASE = "https://api.themoviedb.org/3";
 
@@ -27,10 +26,7 @@ export function detectTmdbKeyKind(rawKey: string): "none" | "v3" | "v4_bearer" {
 export function resolveActiveTmdbKey(explicitKey?: string): string {
   const fromArg = explicitKey?.trim();
   if (fromArg) return fromArg;
-  const fromStore = useMovieStore.getState().apiKey.trim();
-  if (fromStore) return fromStore;
-  const fromEnv = (import.meta.env.VITE_TMDB_API_KEY ?? "").trim();
-  return fromEnv;
+  return (import.meta.env.VITE_TMDB_API_KEY ?? "").trim();
 }
 
 async function tmdbFetch<T>(

@@ -1,4 +1,4 @@
-import { TmdbKeyModal } from "@/presentation/components/TmdbKeyModal";
+import { detectTmdbKeyKind, resolveActiveTmdbKey } from "@/infrastructure/api/tmdb.client";
 import { WatchlistPage } from "@/presentation/pages/WatchlistPage";
 import { useMovieStore } from "@/presentation/stores/movie.store";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -40,7 +40,6 @@ function wrap(ui: React.ReactNode) {
 describe("themoviedb-web UI components", () => {
   beforeEach(() => {
     useMovieStore.setState({
-      apiKey: "",
       watchlist: [
         {
           id: 900101,
@@ -81,23 +80,14 @@ describe("themoviedb-web UI components", () => {
     expect(screen.getByRole("heading", { name: "Signal 09: Archipelago" })).toBeInTheDocument();
   });
 
-  it("auto-detects v3/v4 token format and allows clearing key in TmdbKeyModal", () => {
-    useMovieStore.setState({ apiKey: "abcdef1234567890abcdef1234567890" });
-    wrap(<TmdbKeyModal open={true} onClose={vi.fn()} />);
-
-    const input = screen.getByLabelText(/API Key v3 atau Read Access Token v4/i);
-    expect(input).toHaveValue("abcdef1234567890abcdef1234567890");
-    expect(screen.getByText(/Auto: v3 Key/i)).toBeInTheDocument();
-
-    fireEvent.change(input, {
-      target: {
-        value: "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ0ZXN0In0.longtokenpayloadfortestover60chars",
-      },
-    });
-    expect(screen.getByText(/Auto: v4 Bearer/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /Clear Key/i }));
-    expect(useMovieStore.getState().apiKey).toBe("");
-    expect(screen.getByText(/Mode kembali ke Curated Preview/i)).toBeInTheDocument();
+  it("auto-detects TMDB v3 Key vs v4 Bearer Token cleanly", () => {
+    expect(detectTmdbKeyKind("")).toBe("none");
+    expect(detectTmdbKeyKind("abcdef1234567890abcdef1234567890")).toBe("v3");
+    expect(
+      detectTmdbKeyKind(
+        "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJ0ZXN0In0.longtokenpayloadfortestover60chars",
+      ),
+    ).toBe("v4_bearer");
+    expect(resolveActiveTmdbKey("  custom-v3-key  ")).toBe("custom-v3-key");
   });
 });
